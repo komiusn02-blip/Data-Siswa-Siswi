@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Data Siswa-Siswi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #3498db, #8e44ad);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-container h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radio-option input {
+            width: auto;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+
+        .btn-success {
+            background-color: #2ecc71;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        .table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .table-header h2 {
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .edit-btn {
+            background-color: #f39c12;
+            color: white;
+        }
+
+        .edit-btn:hover {
+            background-color: #d68910;
+        }
+
+        .delete-btn {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 6px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .notification.success {
+            background-color: #2ecc71;
+        }
+
+        .notification.error {
+            background-color: #e74c3c;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            color: #2c3e50;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-user-graduate"></i> Data Siswa-Siswi</h1>
+            <p>Aplikasi untuk mengelola data siswa-siswi SMK</p>
+        </header>
+
+        <div class="app-container">
+            <div class="form-container">
+                <h2><i class="fas fa-user-plus"></i> Form Input Data</h2>
+                <form id="studentForm">
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap</label>
+                        <input type="text" id="name" placeholder="Masukkan nama lengkap" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Jenis Kelamin</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="male" name="gender" value="Laki-laki" required>
+                                <label for="male">Laki-laki</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="female" name="gender" value="Perempuan">
+                                <label for="female">Perempuan</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Nomor Telepon</label>
+                        <input type="tel" id="phone" placeholder="Masukkan nomor telepon" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Keterangan</label>
+                        <textarea id="description" rows="4" placeholder="Masukkan keterangan tambahan"></textarea>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> Simpan Data
+                        </button>
+                        <button type="button" id="resetBtn" class="btn-secondary">
+                            <i class="fas fa-redo"></i> Reset Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h2><i class="fas fa-table"></i> Daftar Siswa-Siswi</h2>
+                    <button id="downloadPdf" class="btn-success">
+                        <i class="fas fa-file-pdf"></i> Unduh PDF
+                    </button>
+                </div>
+
+                <div id="tableWrapper">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>Jenis Kelamin</th>
+                                <th>Nomor Telepon</th>
+                                <th>Keterangan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <!-- Data akan dimasukkan di sini oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Konfirmasi Hapus</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <p>Apakah Anda yakin ingin menghapus data siswa ini? Tindakan ini tidak dapat dibatalkan.</p>
+            <div class="modal-footer">
+                <button id="cancelDelete" class="btn-secondary">Batal</button>
+                <button id="confirmDelete" class="btn-danger">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifikasi -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Inisialisasi database
+        let db;
+        const DB_NAME = 'StudentDB';
+        const DB_VERSION = 1;
+        const STORE_NAME = 'students';
+        let currentEditId = null;
+        let studentToDelete = null;
+
+        // Membuka atau membuat database
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onerror = function(event) {
+            console.error('Database error: ' + event.target.errorCode);
+            showNotification('Gagal membuka database', 'error');
+        };
+
+        request.onsuccess = function(event) {
+            db = event.target.result;
+            console.log('Database berhasil dibuka');
+            loadStudents();
+        };
+
+        request.onupgradeneeded = function(event) {
+            db = event.target.result;
+            
+            // Membuat object store jika belum ada
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+                const objectStore = db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+                
+                // Membuat indeks untuk pencarian
+                objectStore.createIndex('name', 'name', { unique: false });
+                objectStore.createIndex('gender', 'gender', { unique: false });
+                objectStore.createIndex('phone', 'phone', { unique: false });
+            }
+        };
+
+        // DOM Elements
+        const studentForm = document.getElementById('studentForm');
+        const resetBtn = document.getElementById('resetBtn');
+        const studentsTableBody = document.getElementById('studentsTableBody');
+        const downloadPdfBtn = document.getElementById('downloadPdf');
+        const deleteModal = document.getElementById('deleteModal');
+        const closeModalBtn = document.querySelector('.close-btn');
+        const cancelDeleteBtn = document.getElementById('cancelDelete');
+        const confirmDeleteBtn = document.getElementById('confirmDelete');
+        const notification = document.getElementById('notification');
+
+        // Event Listeners
+        studentForm.addEventListener('submit', handleFormSubmit);
+        resetBtn.addEventListener('click', resetForm);
+        downloadPdfBtn.addEventListener('click', downloadPDF);
+        closeModalBtn.addEventListener('click', closeModal);
+        cancelDeleteBtn.addEventListener('click', closeModal);
+        confirmDeleteBtn.addEventListener('click', confirmDelete);
+
+        // Fungsi untuk menangani pengiriman form
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+            const phone = document.getElementById('phone').value;
+            const description = document.getElementById('description').value;
+            
+            const studentData = {
+                name,
+                gender,
+                phone,
+                description,
+                timestamp: new Date().toISOString()
+            };
+            
+            if (currentEditId) {
+                // Edit data yang sudah ada
+                updateStudent(currentEditId, studentData);
+            } else {
+                // Tambah data baru
+                addStudent(studentData);
+            }
+        }
+
+        // Fungsi untuk menambahkan data siswa ke database
+        function addStudent(studentData) {
+            const transaction = db.transaction([STORE_NAME], 'readwrite');
+            const objectStore = transaction.objectStore(STORE_NAME);
+            const request = objectStore.add(studentData);
+            
+            request.onsuccess = function() {
+                console.log('Data siswa berhasil ditambahkan');
+                showNotification('Data siswa berhasil ditambahkan', 'success');
+                resetForm();
+                loadStudents();
+            };
+            
+            request.onerror = function() {
+                console.error('Gagal menambahkan data siswa');
+                showNotification('Gagal menambahkan data siswa', 'error');
+            };
+        }
+
+        // Fungsi untuk memperbarui data siswa di database
+        function updateStudent(id, studentData) {
+            const transaction = db.transaction([STORE_NAME], 'readwrite');
+            const objectStore = transaction.objectStore(STORE_NAME);
+            
+            // Ambil data yang sudah ada
+            const getRequest = objectStore.get(id);
+            
+            getRequest.onsuccess = function() {
+                const existingData = getRequest.result;
+                
+                // Gabungkan data lama dengan data baru
+                const updatedData = {
+                    ...existingData,
+                    ...studentData,
+                    id: id // Pastikan ID tidak berubah
+                };
+                
+                // Simpan data yang diperbarui
+                const putRequest = objectStore.put(updatedData);
+                
+                putRequest.onsuccess = function() {
+                    console.log('Data siswa berhasil diperbarui');
+                    showNotification('Data siswa berhasil diperbarui', 'success');
+                    resetForm();
+                    loadStudents();
+                    currentEditId = null;
+                };
+                
+                putRequest.onerror = function() {
+                    console.error('Gagal memperbarui data siswa');
+                    showNotification('Gagal memperbarui data siswa', 'error');
+                };
+            };
+        }
+
+        // Fungsi untuk memuat data siswa dari database
+        function loadStudents() {
+            const transaction = db.transaction([STORE_NAME], 'readonly');
+            const objectStore = transaction.objectStore(STORE_NAME);
+            const request = objectStore.getAll();
+            
+            request.onsuccess = function() {
+                const students = request.result;
+                displayStudents(students);
+            };
+            
+            request.onerror = function() {
+                console.error('Gagal memuat data siswa');
+                showNotification('Gagal memuat data siswa', 'error');
+            };
+        }
+
+        // Fungsi untuk menampilkan data siswa di tabel
+        function displayStudents(students) {
+            studentsTableBody.innerHTML = '';
+            
+            if (students.length === 0) {
+                studentsTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            <i class="fas fa-info-circle"></i> Belum ada data siswa. Silakan tambahkan data.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            students.forEach((student, index) => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${student.name}</td>
+                    <td>${student.gender}</td>
+                    <td>${student.phone}</td>
+                    <td>${student.description || '-'}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn edit-btn" data-id="${student.id}">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="action-btn delete-btn" data-id="${student.id}">
+                                <i class="fas fa-trash"></i> Hapus
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                studentsTableBody.appendChild(row);
+            });
+            
+            // Tambahkan event listener untuk tombol edit dan hapus
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    editStudent(id);
+                });
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    showDeleteModal(id);
+                });
+            });
+        }
+
+        // Fungsi untuk mengedit data siswa
+        function editStudent(id) {
+            const transaction = db.transaction([STORE_NAME], 'readonly');
+            const objectStore = transaction.objectStore(STORE_NAME);
+            const request = objectStore.get(id);
+            
+            request.onsuccess = function() {
+                const student = request.result;
+                
+                // Isi form dengan data siswa yang akan diedit
+                document.getElementById('name').value = student.name;
+                document.querySelector(`input[name="gender"][value="${student.gender}"]`).checked = true;
+                document.getElementById('phone').value = student.phone;
+                document.getElementById('description').value = student.description || '';
+                
+                // Ubah tombol submit menjadi "Update Data"
+                const submitBtn = studentForm.querySelector('button[type="submit"]');
+                submitBtn.innerHTML = '<i class="fas fa-edit"></i> Update Data';
+                
+                // Simpan ID yang sedang diedit
+                currentEditId = id;
+                
+                // Scroll ke form
+                document.querySelector('.form-container').scrollIntoView({ behavior: 'smooth' });
+            };
+            
+            request.onerror = function() {
+                console.error('Gagal mengambil data siswa untuk diedit');
+                showNotification('Gagal mengambil data siswa untuk diedit', 'error');
+            };
+        }
+
+        // Fungsi untuk menampilkan modal konfirmasi hapus
+        function showDeleteModal(id) {
+            studentToDelete = id;
+            deleteModal.style.display = 'flex';
+        }
+
+        // Fungsi untuk menutup modal
+        function closeModal() {
+            deleteModal.style.display = 'none';
+            studentToDelete = null;
+        }
+
+        // Fungsi untuk mengonfirmasi penghapusan
+        function confirmDelete() {
+            if (studentToDelete) {
+                deleteStudent(studentToDelete);
+                closeModal();
+            }
+        }
+
+        // Fungsi untuk menghapus data siswa dari database
+        function deleteStudent(id) {
+            const transaction = db.transaction([STORE_NAME], 'readwrite');
+            const objectStore = transaction.objectStore(STORE_NAME);
+            const request = objectStore.delete(id);
+            
+            request.onsuccess = function() {
+                console.log('Data siswa berhasil dihapus');
+                showNotification('Data siswa berhasil dihapus', 'success');
+                loadStudents();
+            };
+            
+            request.onerror = function() {
+                console.error('Gagal menghapus data siswa');
+                showNotification('Gagal menghapus data siswa', 'error');
+            };
+        }
+
+        // Fungsi untuk mereset form
+        function resetForm() {
+            studentForm.reset();
+            currentEditId = null;
+            
+            // Kembalikan tombol submit ke keadaan semula
+            const submitBtn = studentForm.querySelector('button[type="submit"]');
+            submitBtn.innerHTML = '<i class="fas fa-save"></i> Simpan Data';
+        }
+
+        // Fungsi untuk mengunduh data sebagai PDF
+        function downloadPDF() {
+            const transaction = db.transaction([STORE_NAME], 'readonly');
+            const objectStore = transaction.objectStore(STORE_NAME);
+            const request = objectStore.getAll();
+            
+            request.onsuccess = function() {
+                const students = request.result;
+                
+                if (students.length === 0) {
+                    showNotification('Tidak ada data untuk diunduh', 'error');
+                    return;
+                }
+                
+                // Buat PDF menggunakan jsPDF
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                
+                // Judul
+                doc.setFontSize(20);
+                doc.setTextColor(40, 40, 40);
+                doc.text('DATA SISWA-SISWI', 105, 15, { align: 'center' });
+                
+                // Tanggal
+                const now = new Date();
+                const dateStr = now.toLocaleDateString('id-ID', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+                doc.setFontSize(10);
+                doc.setTextColor(100, 100, 100);
+                doc.text(`Dicetak pada: ${dateStr}`, 105, 22, { align: 'center' });
+                
+                // Tabel
+                const tableColumn = ["No", "Nama", "Jenis Kelamin", "Nomor Telepon", "Keterangan"];
+                const tableRows = [];
+                
+                students.forEach((student, index) => {
+                    const studentData = [
+                        index + 1,
+                        student.name,
+                        student.gender,
+                        student.phone,
+                        student.description || '-'
+                    ];
+                    tableRows.push(studentData);
+                });
+                
+                doc.autoTable({
+                    head: [tableColumn],
+                    body: tableRows,
+                    startY: 30,
+                    theme: 'grid',
+                    styles: { fontSize: 10, cellPadding: 3 },
+                    headStyles: { fillColor: [52, 152, 219] },
+                    alternateRowStyles: { fillColor: [245, 247, 250] },
+                    margin: { top: 30 }
+                });
+                
+                // Simpan PDF
+                const fileName = `Data_Siswa_${now.getFullYear()}${(now.getMonth()+1).toString().padStart(2, '0')}${now.getDate().toString().padStart(2, '0')}.pdf`;
+                doc.save(fileName);
+                
+                showNotification('PDF berhasil diunduh', 'success');
+            };
+            
+            request.onerror = function() {
+                console.error('Gagal mengambil data untuk PDF');
+                showNotification('Gagal membuat PDF', 'error');
+            };
+        }
+
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification(message, type) {
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Event listener untuk menutup modal ketika mengklik di luar modal
+        window.addEventListener('click', function(event) {
+            if (event.target === deleteModal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
